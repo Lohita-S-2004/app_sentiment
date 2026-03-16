@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Review Sentiment Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <!-- Floating background elements for appeal and space use -->
+    <div class="floating-icon" style="top: 10%; left: 10%;"><i class="fas fa-popcorn"></i></div>
+    <div class="floating-icon" style="top: 20%; right: 15%;"><i class="fas fa-star"></i></div>
+    <div class="floating-icon" style="bottom: 15%; left: 20%;"><i class="fas fa-film"></i></div>
+    <div class="floating-icon" style="bottom: 25%; right: 10%;"><i class="fas fa-ticket-alt"></i></div>
+
+    <div class="container">
+        <h1><i class="fas fa-film"></i> Movie Review Sentiment Analyzer</h1>
+        <p class="subtitle">Paste your movie review below and get instant sentiment analysis!</p>
+        
+        <!-- Examples Section -->
+        <div class="examples">
+            <h3>Try These Examples:</h3>
+            <div class="example" onclick="fillExample('This movie was absolutely amazing!')">👍 "This movie was absolutely amazing!"</div>
+            <div class="example" onclick="fillExample('Terrible plot and acting.')">👎 "Terrible plot and acting."</div>
+        </div>
+        
+        <!-- Main Form -->
+        <form id="sentimentForm" method="POST">
+            <textarea name="review" id="reviewTextarea" rows="5" placeholder="e.g., 'This movie was absolutely amazing! The plot twists kept me on the edge of my seat...'" required></textarea>
+            <button type="submit" id="analyzeBtn">
+                <i class="fas fa-search"></i> Analyze Sentiment
+            </button>
+        </form>
+        
+        <!-- Results and Preview -->
+        <div class="result {{ sentiment_class }}" id="resultBox" style="display: none;">
+            <i class="sentiment-icon"></i>
+            <h3 id="sentimentText">{{ sentiment }}</h3>
+        </div>
+        <div class="preview">
+            <h3>Live Preview</h3>
+            <p id="previewText">Your review will appear here...</p>
+        </div>
+        <div class="result">
+        <h3>{{ sentiment }}</h3>
+
+        {% if corrected %}
+            <p><strong>Corrected Review:</strong> {{ corrected }}</p>
+        {% endif %}
+</div>
+    </div>
+
+    <script>
+        // Fill example into textarea
+        function fillExample(text) {
+            document.getElementById('reviewTextarea').value = text;
+        }
+
+        // Live preview
+        document.getElementById('reviewTextarea').addEventListener('input', function() {
+            document.getElementById('previewText').innerText = this.value || 'Your review will appear here...';
+        });
+
+        // Loading effect
+        const form = document.getElementById('sentimentForm');
+        const btn = document.getElementById('analyzeBtn');
+        const resultBox = document.getElementById('resultBox');
+        
+        form.addEventListener('submit', function() {
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            btn.disabled = true;
+            resultBox.style.display = 'none';
+        });
+        
+        // Show result on load
+        if (document.getElementById('sentimentText').innerText.trim()) {
+            resultBox.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+
+
+
